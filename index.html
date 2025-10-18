@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Knowledge Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            background-color: #1e2a3a;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            width: 90%;
+            max-width: 800px;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #34495e;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #34495e;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #4fc3f7;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            color: #4fc3f7;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .timer {
+            background: linear-gradient(90deg, #141e30 0%, #243b55 100%);
+            color: #4fc3f7;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #34495e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .question-timer {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #141e30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border: 2px solid #4fc3f7;
+            color: #4fc3f7;
+            position: relative;
+        }
+        
+        .question-timer svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .question-timer circle {
+            fill: none;
+            stroke: #4fc3f7;
+            stroke-width: 4;
+            stroke-dasharray: 132;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+        
+        .intro {
+            background-color: #2c3e50;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid #34495e;
+        }
+        
+        .intro h2 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .intro p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .settings {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .setting-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .setting-label {
+            width: 100%;
+            margin-bottom: 8px;
+            color: #4fc3f7;
+            font-weight: 600;
+        }
+        
+        .category, .difficulty {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            color: #4fc3f7;
+            border: 1px solid #34495e;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category:hover, .difficulty:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.3);
+            background: linear-gradient(135deg, #243b55 0%, #4fc3f7 100%);
+            color: #fff;
+        }
+        
+        .category.selected, .difficulty.selected {
+            background: linear-gradient(135deg, #243b55 0%, #4fc3f7 100%);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.3);
+        }
+        
+        .progress-container {
+            background-color: #2c3e50;
+            border-radius: 10px;
+            height: 14px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+            border: 1px solid #34495e;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #4fc3f7 0%, #0277bd 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+        }
+        
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 20px 0;
+            }
+        }
+        
+        .question-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #2c3e50;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeIn 0.7s forwards;
+            border: 1px solid #34495e;
+            position: relative;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        .question-difficulty {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .difficulty-easy {
+            background-color: #2e7d32;
+            color: #e8f5e9;
+        }
+        
+        .difficulty-medium {
+            background-color: #f9a825;
+            color: #fffde7;
+        }
+        
+        .difficulty-hard {
+            background-color: #c62828;
+            color: #ffebee;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            background-color: #34495e;
+            border: 2px solid #2c3e50;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            color: #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background-color: #3f5975;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option .index {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #4fc3f7;
+            color: #1e2a3a;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 600;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .option.correct {
+            background-color: #2e7d32;
+            border-color: #1b5e20;
+            color: #e8f5e9;
+        }
+        
+        .option.correct .index {
+            background-color: #1b5e20;
+            color: #e8f5e9;
+        }
+        
+        .option.incorrect {
+            background-color: #c62828;
+            border-color: #b71c1c;
+            color: #ffebee;
+        }
+        
+        .option.incorrect .index {
+            background-color: #b71c1c;
+            color: #ffebee;
+        }
+        
+        .feedback {
+            min-height: 70px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: scale(0.95);
+            opacity: 0;
+            background-color: #2c3e50;
+            border: 1px solid #34495e;
+            text-align: center;
+        }
+        
+        .feedback.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .feedback.correct {
+            background-color: #2e7d32;
+            color: #e8f5e9;
+            border: 2px solid #1b5e20;
+        }
+        
+        .feedback.incorrect {
+            background-color: #c62828;
+            color: #ffebee;
+            border: 2px solid #b71c1c;
+        }
+        
+        .feedback i {
+            margin-right: 12px;
+            font-size: 1.5rem;
+        }
+        
+        .explanation {
+            margin-top: 10px;
+            font-weight: normal;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .score-container {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4fc3f7;
+        }
+        
+        .score-container i {
+            color: #4fc3f7;
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .button {
+            background: linear-gradient(90deg, #4fc3f7 0%, #0277bd 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(79, 195, 247, 0.4);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .button i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .button.restart {
+            background: linear-gradient(90deg, #f44336 0%, #b71c1c 100%);
+            box-shadow: 0 5px 20px rgba(244, 67, 54, 0.3);
+        }
+        
+        .button.restart:hover {
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+        }
+        
+        .button.skip {
+            background: linear-gradient(90deg, #ff9800 0%, #ef6c00 100%);
+            box-shadow: 0 5px 20px rgba(255, 152, 0, 0.3);
+        }
+        
+        .button.skip:hover {
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 30px;
+            background-color: #2c3e50;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            border: 1px solid #34495e;
+        }
+        
+        .results h2 {
+            color: #4fc3f7;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .results-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4fc3f7;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        .results-message {
+            font-size: 1.3rem;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+        }
+        
+        .high-scores {
+            width: 100%;
+            margin: 20px 0;
+            background-color: #34495e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .high-scores h3 {
+            background-color: #4fc3f7;
+            color: #1e2a3a;
+            padding: 10px;
+            margin: 0;
+        }
+        
+        .score-list {
+            list-style: none;
+            padding: 15px;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #2c3e50;
+        }
+        
+        .score-item:last-child {
+            border-bottom: none;
+        }
+        
+        .celebrate {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+            color: #4fc3f7;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .container {
+                padding: 40px;
+            }
+            
+            .settings {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .setting-group {
+                flex-direction: column;
+            }
+            
+            .setting-label {
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .timer-container {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Animation for correct answer */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <h1>IT QuizMaster</h1>
+            </div>
+            <div class="timer-container">
+                <div class="timer">
+                    <i class="fas fa-clock"></i> Time: <span id="time">00:00</span>
+                </div>
+                <div class="question-timer">
+                    <span id="question-time">30</span>
+                    <svg viewBox="0 0 50 50">
+                        <circle cx="25" cy="25" r="20" id="timer-circle"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="intro">
+            <h2>Test Your IT Knowledge</h2>
+            <p>Select a category and difficulty, then answer the questions. You'll get immediate feedback and see your progress as you go!</p>
+            
+            <div class="settings">
+                <div class="setting-group">
+                    <div class="setting-label">Category:</div>
+                    <button class="category selected" data-category="programming">Programming</button>
+                    <button class="category" data-category="security">Cybersecurity</button>
+                    <button class="category" data-category="networking">Networking</button>
+                </div>
+                
+                <div class="setting-group">
+                    <div class="setting-label">Difficulty:</div>
+                    <button class="difficulty selected" data-difficulty="easy">Easy</button>
+                    <button class="difficulty" data-difficulty="medium">Medium</button>
+                    <button class="difficulty" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-header">
+                <div class="question-number">Question <span id="current-question">1</span> of <span id="total-questions">5</span></div>
+                <div class="question-difficulty difficulty-easy" id="question-difficulty">Easy</div>
+            </div>
+            <div class="question" id="question">Which category would you like to test your knowledge in?</div>
+            <div class="options-container" id="options-container">
+                <!-- Options will be inserted by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="feedback" id="feedback">
+            <div><i class="fas fa-info-circle"></i> <span id="feedback-text">Select a category to begin the quiz</span></div>
+            <div class="explanation" id="explanation"></div>
+        </div>
+        
+        <div class="score-container">
+            <i class="fas fa-star"></i> Score: <span id="score">0</span>/<span id="max-score">0</span>
+        </div>
+        
+        <div class="controls">
+            <button class="button skip hidden" id="skip-button">
+                <i class="fas fa-forward"></i> Skip Question
+            </button>
+            <button class="button" id="next-button">
+                <i class="fas fa-arrow-right"></i> Next Question
+            </button>
+            <button class="button restart" id="restart-button">
+                <i class="fas fa-redo"></i> Restart Quiz
+            </button>
+        </div>
+        
+        <div class="results hidden" id="results">
+            <h2>Quiz Completed!</h2>
+            <div class="celebrate">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="results-score" id="results-score">0/0</div>
+            <div class="results-message" id="results-message"></div>
+            
+            <div class="high-scores">
+                <h3>High Scores</h3>
+                <ul class="score-list" id="score-list">
+                    <!-- High scores will be inserted here -->
+                </ul>
+            </div>
+            
+            <button class="button restart" id="results-restart-button">
+                <i class="fas fa-redo"></i> Try Again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // IT Quiz questions data by category and difficulty - 5 questions each
+        const questionsByCategory = {
+            programming: {
+                easy: [
+                    {
+                        question: "Which programming language is known for its use in web development and dynamic content?",
+                        options: ["Java", "Python", "PHP", "C++"],
+                        correctAnswer: 2,
+                        explanation: "PHP is specifically designed for web development and can be embedded into HTML, making it ideal for creating dynamic web content."
+                    },
+                    {
+                        question: "What does HTML stand for?",
+                        options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+                        correctAnswer: 0,
+                        explanation: "HTML stands for Hyper Text Markup Language, which is the standard markup language for documents designed to be displayed in a web browser."
+                    },
+                    {
+                        question: "Which data structure uses LIFO (Last In, First Out) principle?",
+                        options: ["Queue", "Stack", "Array", "Linked List"],
+                        correctAnswer: 1,
+                        explanation: "A Stack uses the LIFO (Last In, First Out) principle where the last element added is the first one to be removed."
+                    },
+                    {
+                        question: "What does CSS stand for?",
+                        options: ["Cascading Style Sheets", "Computer Style Sheets", "Creative Style System", "Colorful Style Sheets"],
+                        correctAnswer: 0,
+                        explanation: "CSS stands for Cascading Style Sheets, which is used to style and layout web pages."
+                    },
+                    {
+                        question: "Which of these is a JavaScript framework?",
+                        options: ["Django", "Laravel", "React", "Ruby on Rails"],
+                        correctAnswer: 2,
+                        explanation: "React is a JavaScript library for building user interfaces, commonly referred to as a framework in web development."
+                    }
+                ],
+                medium: [
+                    {
+                        question: "What is the output of 'console.log(typeof null)' in JavaScript?",
+                        options: ["null", "undefined", "object", "string"],
+                        correctAnswer: 2,
+                        explanation: "In JavaScript, typeof null returns 'object'. This is a known quirk in the language that's preserved for backward compatibility."
+                    },
+                    {
+                        question: "Which of these is not a programming paradigm?",
+                        options: ["Object-Oriented", "Functional", "Procedural", "Comparative"],
+                        correctAnswer: 3,
+                        explanation: "Comparative is not a programming paradigm. The main programming paradigms include Object-Oriented, Functional, Procedural, and others like Imperative and Declarative."
+                    },
+                    {
+                        question: "What is the main purpose of version control systems like Git?",
+                        options: [
+                            "To track changes in source code during software development",
+                            "To compile code into executable programs",
+                            "To optimize code performance",
+                            "To debug code automatically"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "Version control systems like Git help track changes in source code, allowing multiple developers to work together and manage different versions of their code."
+                    },
+                    {
+                        question: "Which data type is not primitive in JavaScript?",
+                        options: ["String", "Number", "Boolean", "Array"],
+                        correctAnswer: 3,
+                        explanation: "In JavaScript, Array is not a primitive data type. The primitive data types are String, Number, Boolean, Null, Undefined, and Symbol."
+                    },
+                    {
+                        question: "What does API stand for?",
+                        options: [
+                            "Application Programming Interface",
+                            "Advanced Programming Interaction",
+                            "Application Process Integration",
+                            "Automated Programming Interface"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "API stands for Application Programming Interface, which is a set of rules and protocols for building and interacting with software applications."
+                    }
+                ],
+                hard: [
+                    {
+                        question: "In Python, what is the difference between 'deep copy' and 'shallow copy'?",
+                        options: [
+                            "Shallow copy creates a new object but doesn't create copies of nested objects, while deep copy creates a new object and recursively adds copies of nested objects",
+                            "Deep copy is faster than shallow copy",
+                            "Shallow copy is only available for lists, while deep copy works for all data types",
+                            "There is no difference between them"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A shallow copy constructs a new compound object and then inserts references into it to the objects found in the original. A deep copy constructs a new compound object and then recursively inserts copies into it of the objects found in the original."
+                    },
+                    {
+                        question: "What is the time complexity of a binary search algorithm?",
+                        options: ["O(n)", "O(n log n)", "O(log n)", "O(1)"],
+                        correctAnswer: 2,
+                        explanation: "Binary search has a time complexity of O(log n) because it divides the search interval in half each time, dramatically reducing the number of elements to search through."
+                    },
+                    {
+                        question: "Which of these is not a principle of object-oriented programming?",
+                        options: ["Encapsulation", "Inheritance", "Polymorphism", "Compilation"],
+                        correctAnswer: 3,
+                        explanation: "Compilation is the process of converting source code into machine code and is not one of the core OOP principles. The main principles are Encapsulation, Inheritance, Polymorphism, and Abstraction."
+                    },
+                    {
+                        question: "What is a closure in JavaScript?",
+                        options: [
+                            "A function that has access to its outer function's scope even after the outer function has returned",
+                            "A function that closes the browser window",
+                            "A function that terminates program execution",
+                            "A function that encapsulates variables"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A closure is a function that has access to its own scope, the outer function's scope, and the global scope, even after the outer function has finished execution."
+                    },
+                    {
+                        question: "What is the purpose of the 'virtual' keyword in C++?",
+                        options: [
+                            "To enable polymorphism by allowing a function to be overridden in derived classes",
+                            "To create imaginary functions that don't exist",
+                            "To improve performance of function calls",
+                            "To make a function invisible to other classes"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "The 'virtual' keyword in C++ is used to create virtual functions that can be overridden in derived classes, enabling runtime polymorphism."
+                    }
+                ]
+            },
+            security: {
+                easy: [
+                    {
+                        question: "What is the most common target of phishing attacks?",
+                        options: ["Passwords", "Credit card information", "Personal information", "All of the above"],
+                        correctAnswer: 3,
+                        explanation: "Phishing attacks commonly target all forms of sensitive information including passwords, credit card details, and personal information that can be used for identity theft or financial fraud."
+                    },
+                    {
+                        question: "Which of these is a type of malware that replicates itself?",
+                        options: ["Virus", "Trojan", "Ransomware", "Spyware"],
+                        correctAnswer: 0,
+                        explanation: "A virus is a type of malware that, when executed, replicates itself by modifying other computer programs and inserting its own code."
+                    },
+                    {
+                        question: "What does HTTPS stand for?",
+                        options: ["Hyper Text Transfer Protocol Secure", "Hyper Text Transfer Protocol Service", "Hyper Text Transfer Protocol System", "Hyper Text Transfer Protocol Socket"],
+                        correctAnswer: 0,
+                        explanation: "HTTPS stands for Hyper Text Transfer Protocol Secure. It's the secure version of HTTP, using encryption (SSL/TLS) to protect data transmitted between a web browser and a website."
+                    },
+                    {
+                        question: "What is two-factor authentication?",
+                        options: [
+                            "A security process that requires two different forms of identification",
+                            "A process that uses two passwords",
+                            "A method that requires authentication twice",
+                            "A backup authentication system"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "Two-factor authentication (2FA) is a security process in which users provide two different authentication factors to verify themselves, typically something they know (password) and something they have (security token)."
+                    },
+                    {
+                        question: "What is a firewall used for?",
+                        options: [
+                            "To block unauthorized access while allowing authorized communications",
+                            "To put out fires in the server room",
+                            "To protect against viruses only",
+                            "To speed up internet connection"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules, blocking unauthorized access while allowing authorized communications."
+                    }
+                ],
+                medium: [
+                    {
+                        question: "Which authentication method is considered the most secure?",
+                        options: ["Password", "PIN", "Biometrics", "Multi-factor authentication"],
+                        correctAnswer: 3,
+                        explanation: "Multi-factor authentication (MFA) is considered the most secure as it requires two or more verification factors, making it significantly harder for attackers to gain access."
+                    },
+                    {
+                        question: "What is a 'zero-day' vulnerability?",
+                        options: [
+                            "A vulnerability that is exploited before the vendor is aware of it or has released a patch",
+                            "A vulnerability that has been known for zero days",
+                            "A vulnerability that only appears at midnight",
+                            "A vulnerability that affects systems with zero security"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A zero-day vulnerability is a software security flaw that is unknown to the vendor or for which no patch has been released, making it particularly dangerous as there are no defenses against it."
+                    },
+                    {
+                        question: "What is the purpose of encryption?",
+                        options: [
+                            "To convert data into a code to prevent unauthorized access",
+                            "To compress data to save storage space",
+                            "To make data transmission faster",
+                            "To backup important files"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "Encryption is the process of converting information or data into a code, especially to prevent unauthorized access."
+                    },
+                    {
+                        question: "What is a DDoS attack?",
+                        options: [
+                            "Distributed Denial of Service attack that overwhelms a system with traffic",
+                            "Direct Denial of Service attack from a single source",
+                            "Data Destruction of Service attack that erases data",
+                            "Digital Denial of Service attack that blocks digital access"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A Distributed Denial of Service (DDoS) attack is a malicious attempt to disrupt normal traffic of a targeted server, service or network by overwhelming the target or its surrounding infrastructure with a flood of Internet traffic."
+                    },
+                    {
+                        question: "What is social engineering?",
+                        options: [
+                            "Psychological manipulation of people into performing actions or divulging confidential information",
+                            "The process of engineering social media platforms",
+                            "A type of software engineering focused on social applications",
+                            "The study of social structures in engineering teams"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "Social engineering is the psychological manipulation of people into performing actions or divulging confidential information, often used in cybersecurity attacks."
+                    }
+                ],
+                hard: [
+                    {
+                        question: "What is the difference between symmetric and asymmetric encryption?",
+                        options: [
+                            "Symmetric encryption uses one key for both encryption and decryption, while asymmetric uses a public key for encryption and a private key for decryption",
+                            "Asymmetric encryption is faster than symmetric encryption",
+                            "Symmetric encryption is only used for emails, while asymmetric is used for websites",
+                            "There is no significant difference"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "Symmetric encryption uses a single shared key for both encryption and decryption, while asymmetric encryption uses a pair of keys: a public key for encryption and a private key for decryption."
+                    },
+                    {
+                        question: "What is a SQL Injection attack?",
+                        options: [
+                            "An attack that injects malicious SQL code into a database query",
+                            "An attack that injects viruses into SQL databases",
+                            "An attack that steals SQL server software",
+                            "An attack that corrupts SQL database files"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "SQL Injection is a code injection technique that exploits a security vulnerability in an application's software by injecting malicious SQL statements into an execution entry point."
+                    },
+                    {
+                        question: "Which of these is not a hashing algorithm?",
+                        options: ["MD5", "SHA-256", "RSA", "bcrypt"],
+                        correctAnswer: 2,
+                        explanation: "RSA is an asymmetric encryption algorithm, not a hashing algorithm. MD5, SHA-256, and bcrypt are all cryptographic hash functions."
+                    },
+                    {
+                        question: "What is a man-in-the-middle attack?",
+                        options: [
+                            "An attack where the attacker secretly relays and possibly alters the communications between two parties",
+                            "An attack where the attacker stands between two people to eavesdrop",
+                            "An attack that targets middle-aged individuals",
+                            "An attack that happens midway through a communication session"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A man-in-the-middle attack is a cyberattack where the attacker secretly intercepts and relays messages between two parties who believe they are directly communicating with each other."
+                    },
+                    {
+                        question: "What is the principle of least privilege?",
+                        options: [
+                            "Giving users only the access they need to perform their tasks",
+                            "Providing minimal access to all users by default",
+                            "Restricting privileges for least important users",
+                            "A policy that gives least privileges to new employees"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "The principle of least privilege is a computer security concept in which a user is given the minimum levels of access necessary to complete his/her job functions."
+                    }
+                ]
+            },
+            networking: {
+                easy: [
+                    {
+                        question: "What does LAN stand for?",
+                        options: ["Local Area Network", "Large Area Network", "Local Access Network", "Large Access Network"],
+                        correctAnswer: 0,
+                        explanation: "LAN stands for Local Area Network, which is a network that connects computers within a limited area such as a residence, school, or office building."
+                    },
+                    {
+                        question: "Which protocol is used for sending email?",
+                        options: ["FTP", "SMTP", "HTTP", "SSH"],
+                        correctAnswer: 1,
+                        explanation: "SMTP (Simple Mail Transfer Protocol) is the standard protocol for sending emails across the Internet."
+                    },
+                    {
+                        question: "What is the purpose of DNS?",
+                        options: ["To assign IP addresses", "To translate domain names to IP addresses", "To secure network connections", "To manage network traffic"],
+                        correctAnswer: 1,
+                        explanation: "DNS (Domain Name System) translates human-readable domain names (like example.com) into numerical IP addresses that computers use to identify each other on the network."
+                    },
+                    {
+                        question: "What does IP stand for?",
+                        options: ["Internet Protocol", "Internal Protocol", "Internet Program", "Internal Program"],
+                        correctAnswer: 0,
+                        explanation: "IP stands for Internet Protocol, which is the principal communications protocol for relaying datagrams across network boundaries."
+                    },
+                    {
+                        question: "Which device is used to connect multiple networks?",
+                        options: ["Hub", "Switch", "Router", "Repeater"],
+                        correctAnswer: 2,
+                        explanation: "A router is a networking device that forwards data packets between computer networks, connecting multiple networks together."
+                    }
+                ],
+                medium: [
+                    {
+                        question: "Which port does HTTPS use by default?",
+                        options: ["80", "443", "8080", "21"],
+                        correctAnswer: 1,
+                        explanation: "HTTPS uses port 443 by default. HTTP uses port 80, FTP uses port 21, and 8080 is often used as an alternative HTTP port."
+                    },
+                    {
+                        question: "What does VPN stand for?",
+                        options: ["Virtual Private Network", "Virtual Public Network", "Verified Private Network", "Virtual Protocol Network"],
+                        correctAnswer: 0,
+                        explanation: "VPN stands for Virtual Private Network, which extends a private network across a public network, enabling users to send and receive data as if their devices were directly connected to the private network."
+                    },
+                    {
+                        question: "What is the main purpose of TCP?",
+                        options: [
+                            "To ensure reliable, ordered delivery of data",
+                            "To provide fast but unreliable data delivery",
+                            "To route packets between networks",
+                            "To assign IP addresses to devices"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "TCP (Transmission Control Protocol) is designed to provide reliable, ordered, and error-checked delivery of data between applications running on hosts communicating via an IP network."
+                    },
+                    {
+                        question: "What is a MAC address?",
+                        options: [
+                            "A unique identifier assigned to network interfaces",
+                            "The address of Apple Mac computers on a network",
+                            "A special address for macOS devices",
+                            "A address used for marketing purposes"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A MAC address (Media Access Control address) is a unique identifier assigned to a network interface controller for use as a network address in communications within a network segment."
+                    },
+                    {
+                        question: "What is the purpose of DHCP?",
+                        options: [
+                            "To automatically assign IP addresses to devices on a network",
+                            "To provide dynamic hosting services",
+                            "To handle domain name resolution",
+                            "To secure network communications"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "DHCP (Dynamic Host Configuration Protocol) is a network management protocol used to automatically assign IP addresses and other communication parameters to devices on a network."
+                    }
+                ],
+                hard: [
+                    {
+                        question: "What is the difference between TCP and UDP?",
+                        options: [
+                            "TCP is connection-oriented and reliable, while UDP is connectionless and unreliable",
+                            "UDP is faster than TCP but less reliable",
+                            "TCP guarantees delivery and order of packets, while UDP does not",
+                            "All of the above"
+                        ],
+                        correctAnswer: 3,
+                        explanation: "All statements are correct. TCP is connection-oriented, provides reliable delivery with error checking, and guarantees packet order. UDP is connectionless, faster but unreliable, with no guarantee of delivery or order."
+                    },
+                    {
+                        question: "What is a subnet mask used for?",
+                        options: [
+                            "To divide an IP network into subnetworks",
+                            "To hide the IP address from external networks",
+                            "To encrypt network traffic",
+                            "To filter malicious network packets"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "A subnet mask is used to divide an IP network into subnetworks (subnets) to improve routing efficiency and network management."
+                    },
+                    {
+                        question: "What is the purpose of ARP?",
+                        options: [
+                            "To map IP addresses to MAC addresses",
+                            "To assign IP addresses dynamically",
+                            "To resolve domain names to IP addresses",
+                            "To authenticate users on a network"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "ARP (Address Resolution Protocol) is used to map IP network addresses to the hardware addresses (MAC addresses) used by a data link protocol."
+                    },
+                    {
+                        question: "What is OSI model?",
+                        options: [
+                            "A conceptual model that characterizes and standardizes communication functions",
+                            "A model for operating system interfaces",
+                            "A networking hardware standard",
+                            "A protocol for open systems interconnection"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "The OSI model (Open Systems Interconnection model) is a conceptual model that characterizes and standardizes the communication functions of a telecommunication or computing system without regard to its underlying internal structure and technology."
+                    },
+                    {
+                        question: "What is BGP used for?",
+                        options: [
+                            "Routing data between autonomous systems on the Internet",
+                            "Managing bandwidth on a network",
+                            "Balancing load across multiple servers",
+                            "Providing gateway services for small networks"
+                        ],
+                        correctAnswer: 0,
+                        explanation: "BGP (Border Gateway Protocol) is used to exchange routing information between autonomous systems on the Internet, making it the protocol that essentially makes the Internet work."
+                    }
+                ]
+            }
+        };
+
+        // DOM elements
+        const questionElement = document.getElementById('question');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackElement = document.getElementById('feedback');
+        const feedbackTextElement = document.getElementById('feedback-text');
+        const explanationElement = document.getElementById('explanation');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreElement = document.getElementById('score');
+        const maxScoreElement = document.getElementById('max-score');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const currentQuestionElement = document.getElementById('current-question');
+        const nextButton = document.getElementById('next-button');
+        const skipButton = document.getElementById('skip-button');
+        const restartButton = document.getElementById('restart-button');
+        const resultsElement = document.getElementById('results');
+        const resultsScoreElement = document.getElementById('results-score');
+        const resultsMessageElement = document.getElementById('results-message');
+        const resultsRestartButton = document.getElementById('results-restart-button');
+        const timeElement = document.getElementById('time');
+        const questionTimeElement = document.getElementById('question-time');
+        const timerCircleElement = document.getElementById('timer-circle');
+        const questionDifficultyElement = document.getElementById('question-difficulty');
+        const categoryButtons = document.querySelectorAll('.category');
+        const difficultyButtons = document.querySelectorAll('.difficulty');
+        const scoreListElement = document.getElementById('score-list');
+
+        // Quiz state variables
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswerSelected = false;
+        let timerInterval;
+        let timeElapsed = 0;
+        let questionTimerInterval;
+        let questionTimeLeft = 30;
+        let selectedCategory = 'programming';
+        let selectedDifficulty = 'easy';
+        let skipsRemaining = 3;
+        let highScores = JSON.parse(localStorage.getItem('itQuizHighScores')) || [];
+
+        // Initialize the quiz
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            isAnswerSelected = false;
+            timeElapsed = 0;
+            questionTimeLeft = 30;
+            skipsRemaining = 3;
+            
+            // Load questions based on selected category and difficulty
+            currentQuestions = questionsByCategory[selectedCategory][selectedDifficulty];
+            
+            // Update UI
+            updateScore();
+            maxScoreElement.textContent = currentQuestions.length;
+            totalQuestionsElement.textContent = currentQuestions.length;
+            currentQuestionElement.textContent = 1;
+            updateTimer();
+            showQuestion();
+            nextButton.classList.add('hidden');
+            skipButton.classList.add('hidden');
+            restartButton.classList.add('hidden');
+            resultsElement.classList.add('hidden');
+            
+            // Update question difficulty badge
+            updateDifficultyBadge();
+            
+            // Start timers
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            startQuestionTimer();
+        }
+
+        // Update the difficulty badge
+        function updateDifficultyBadge() {
+            questionDifficultyElement.textContent = selectedDifficulty.charAt(0).toUpperCase() + selectedDifficulty.slice(1);
+            questionDifficultyElement.className = 'question-difficulty difficulty-' + selectedDifficulty;
+        }
+
+        // Set the category
+        function setCategory(category) {
+            selectedCategory = category;
+            
+            // Update UI
+            categoryButtons.forEach(button => {
+                if (button.dataset.category === category) {
+                    button.classList.add('selected');
+                } else {
+                    button.classList.remove('selected');
+                }
+            });
+            
+            initQuiz();
+        }
+
+        // Set the difficulty
+        function setDifficulty(difficulty) {
+            selectedDifficulty = difficulty;
+            
+            // Update UI
+            difficultyButtons.forEach(button => {
+                if (button.dataset.difficulty === difficulty) {
+                    button.classList.add('selected');
+                } else {
+                    button.classList.remove('selected');
+                }
+            });
+            
+            initQuiz();
+        }
+
+        // Start the question countdown timer
+        function startQuestionTimer() {
+            // Clear any existing timer
+            clearInterval(questionTimerInterval);
+            
+            // Reset timer
+            questionTimeLeft = 30;
+            questionTimeElement.textContent = questionTimeLeft;
+            
+            // Update the circular progress bar
+            const circumference = 2 * Math.PI * 20;
+            timerCircleElement.style.strokeDasharray = circumference;
+            timerCircleElement.style.strokeDashoffset = 0;
+            
+            // Start countdown
+            questionTimerInterval = setInterval(() => {
+                questionTimeLeft--;
+                questionTimeElement.textContent = questionTimeLeft;
+                
+                // Update circular progress bar
+                const offset = circumference - (questionTimeLeft / 30) * circumference;
+                timerCircleElement.style.strokeDashoffset = offset;
+                
+                // Change color when time is running out
+                if (questionTimeLeft <= 10) {
+                    questionTimeElement.style.color = '#ff5252';
+                    timerCircleElement.style.stroke = '#ff5252';
+                } else {
+                    questionTimeElement.style.color = '#4fc3f7';
+                    timerCircleElement.style.stroke = '#4fc3f7';
+                }
+                
+                // Time's up!
+                if (questionTimeLeft <= 0) {
+                    clearInterval(questionTimerInterval);
+                    timeUp();
+                }
+            }, 1000);
+        }
+
+        // Handle when time runs out for a question
+        function timeUp() {
+            if (isAnswerSelected) return;
+            
+            isAnswerSelected = true;
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            const options = optionsContainer.querySelectorAll('.option');
+            
+            // Highlight correct answer
+            options[currentQuestion.correctAnswer].classList.add('correct');
+            
+            // Show feedback
+            feedbackTextElement.innerHTML = '<i class="fas fa-hourglass-end"></i> Time\'s up! The correct answer is highlighted.';
+            explanationElement.textContent = currentQuestion.explanation;
+            feedbackElement.classList.add('incorrect', 'show');
+            
+            // Play sound
+            playSound('timeup');
+            
+            // Show next button if not the last question
+            showNextButton();
+        }
+
+        // Display the current question
+        function showQuestion() {
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            questionElement.textContent = currentQuestion.question;
+            
+            // Update question number
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Create option elements
+            currentQuestion.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                
+                const indexElement = document.createElement('div');
+                indexElement.classList.add('index');
+                indexElement.textContent = String.fromCharCode(65 + index); // A, B, C, D
+                
+                const textElement = document.createElement('div');
+                textElement.classList.add('text');
+                textElement.textContent = option;
+                
+                optionElement.appendChild(indexElement);
+                optionElement.appendChild(textElement);
+                
+                optionElement.addEventListener('click', () => checkAnswer(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset feedback and UI state
+            feedbackTextElement.textContent = 'Choose an answer';
+            explanationElement.textContent = '';
+            feedbackElement.className = 'feedback';
+            feedbackElement.classList.remove('show', 'correct', 'incorrect');
+            isAnswerSelected = false;
+            
+            // Show skip button if skips remaining
+            if (skipsRemaining > 0) {
+                skipButton.classList.remove('hidden');
+                skipButton.innerHTML = `<i class="fas fa-forward"></i> Skip Question (${skipsRemaining} left)`;
+            } else {
+                skipButton.classList.add('hidden');
+            }
+            
+            // Update progress bar
+            progressBar.style.width = `${((currentQuestionIndex) / currentQuestions.length) * 100}%`;
+            
+            // Start question timer
+            startQuestionTimer();
+        }
+
+        // Check if the selected answer is correct
+        function checkAnswer(selectedIndex) {
+            if (isAnswerSelected) return;
+            
+            clearInterval(questionTimerInterval);
+            isAnswerSelected = true;
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            const options = optionsContainer.querySelectorAll('.option');
+            
+            if (selectedIndex === currentQuestion.correctAnswer) {
+                // Correct answer
+                options[selectedIndex].classList.add('correct');
+                feedbackTextElement.innerHTML = '<i class="fas fa-check-circle"></i> Correct! Well done.';
+                feedbackElement.classList.add('correct', 'show');
+                explanationElement.textContent = currentQuestion.explanation;
+                score++;
+                updateScore();
+                
+                // Play sound
+                playSound('correct');
+                
+                // Add pulse animation
+                options[selectedIndex].classList.add('pulse');
+            } else {
+                // Incorrect answer
+                options[selectedIndex].classList.add('incorrect');
+                options[currentQuestion.correctAnswer].classList.add('correct');
+                feedbackTextElement.innerHTML = '<i class="fas fa-times-circle"></i> Incorrect. The correct answer is highlighted.';
+                feedbackElement.classList.add('incorrect', 'show');
+                explanationElement.textContent = currentQuestion.explanation;
+                
+                // Play sound
+                playSound('incorrect');
+            }
+            
+            // Show next button
+            showNextButton();
+        }
+
+        // Show next button or finish quiz
+        function showNextButton() {
+            // Show next button if not the last question
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                nextButton.classList.remove('hidden');
+            } else {
+                restartButton.classList.remove('hidden');
+                setTimeout(showResults, 1500);
+            }
+        }
+
+        // Skip the current question
+        function skipQuestion() {
+            if (skipsRemaining <= 0) return;
+            
+            clearInterval(questionTimerInterval);
+            isAnswerSelected = true;
+            skipsRemaining--;
+            
+            const currentQuestion = currentQuestions[currentQuestionIndex];
+            const options = optionsContainer.querySelectorAll('.option');
+            
+            // Highlight correct answer
+            options[currentQuestion.correctAnswer].classList.add('correct');
+            
+            // Show feedback
+            feedbackTextElement.innerHTML = '<i class="fas fa-forward"></i> Question skipped. The correct answer is highlighted.';
+            explanationElement.textContent = currentQuestion.explanation;
+            feedbackElement.classList.add('show');
+            
+            // Play sound
+            playSound('skip');
+            
+            // Show next button
+            showNextButton();
+        }
+
+        // Move to the next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            nextButton.classList.add('hidden');
+            showQuestion();
+        }
+
+        // Update the score display
+        function updateScore() {
+            scoreElement.textContent = score;
+        }
+
+        // Update the timer display
+        function updateTimer() {
+            timeElapsed++;
+            const minutes = Math.floor(timeElapsed / 60);
+            const seconds = timeElapsed % 60;
+            timeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Show results when quiz is completed
+        function showResults() {
+            clearInterval(timerInterval);
+            clearInterval(questionTimerInterval);
+            
+            resultsElement.classList.remove('hidden');
+            resultsScoreElement.textContent = `${score}/${currentQuestions.length}`;
+            
+            // Save high score
+            saveHighScore(score, currentQuestions.length);
+            
+            // Display high scores
+            displayHighScores();
+            
+            // Set message based on score
+            if (score === currentQuestions.length) {
+                resultsMessageElement.textContent = 'Perfect! You got all questions right! You\'re an IT expert!';
+                playSound('win');
+            } else if (score >= currentQuestions.length * 0.7) {
+                resultsMessageElement.textContent = 'Great job! You have strong IT knowledge!';
+                playSound('win');
+            } else if (score >= currentQuestions.length * 0.5) {
+                resultsMessageElement.textContent = 'Good effort! Your IT skills are developing!';
+            } else {
+                resultsMessageElement.textContent = 'Keep studying IT concepts and try again!';
+            }
+        }
+
+        // Play sound effects
+        function playSound(type) {
+            // In a real implementation, you would use the Web Audio API or preloaded audio files
+            // For this example, we'll just simulate the functionality
+            console.log(`Playing sound: ${type}`);
+            
+            // For a real implementation, you would uncomment and use something like this:
+            /*
+            const audio = new Audio();
+            switch(type) {
+                case 'correct':
+                    audio.src = 'correct-sound.mp3';
+                    break;
+                case 'incorrect':
+                    audio.src = 'incorrect-sound.mp3';
+                    break;
+                case 'timeup':
+                    audio.src = 'timeup-sound.mp3';
+                    break;
+                case 'skip':
+                    audio.src = 'skip-sound.mp3';
+                    break;
+                case 'win':
+                    audio.src = 'win-sound.mp3';
+                    break;
+            }
+            audio.play();
+            */
+        }
+
+        // Save high score to local storage
+        function saveHighScore(score, total) {
+            const percentage = (score / total) * 100;
+            const newScore = {
+                category: selectedCategory,
+                difficulty: selectedDifficulty,
+                score: score,
+                total: total,
+                percentage: percentage,
+                date: new Date().toLocaleDateString()
+            };
+            
+            // Add to high scores
+            highScores.push(newScore);
+            
+            // Sort by percentage (descending) and keep top 5
+            highScores.sort((a, b) => b.percentage - a.percentage);
+            highScores = highScores.slice(0, 5);
+            
+            // Save to local storage
+            localStorage.setItem('itQuizHighScores', JSON.stringify(highScores));
+        }
+
+        // Display high scores
+        function displayHighScores() {
+            scoreListElement.innerHTML = '';
+            
+            if (highScores.length === 0) {
+                scoreListElement.innerHTML = '<li class="score-item">No high scores yet!</li>';
+                return;
+            }
+            
+            highScores.forEach(score => {
+                const scoreItem = document.createElement('li');
+                scoreItem.className = 'score-item';
+                
+                scoreItem.innerHTML = `
+                    <div>${score.category} (${score.difficulty})</div>
+                    <div>${score.score}/${score.total} (${Math.round(score.percentage)}%)</div>
+                `;
+                
+                scoreListElement.appendChild(scoreItem);
+            });
+        }
+
+        // Event listeners
+        nextButton.addEventListener('click', nextQuestion);
+        skipButton.addEventListener('click', skipQuestion);
+        restartButton.addEventListener('click', initQuiz);
+        resultsRestartButton.addEventListener('click', initQuiz);
+
+        // Add event listeners to category buttons
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setCategory(button.dataset.category);
+            });
+        });
+
+        // Add event listeners to difficulty buttons
+        difficultyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setDifficulty(button.dataset.difficulty);
+            });
+        });
+
+        // Initialize with default category and difficulty
+        setCategory('programming');
+        setDifficulty('easy');
+    </script>
+</body>
+</html>
